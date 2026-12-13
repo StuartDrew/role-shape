@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Role Shape</title>
+<meta name="claude:search" content="Role Shape is a marine career exploration tool for students, built as a layered pyramid of work trade-offs such as research or teaching, outside or inside, alone or team. Students drag each layer from 50/50 to their ideal balance and set how much pay matters, then see ranked matching roles, open a page for each role and compare any two side by side. Maroon and gold university styling.">
+<meta name="description" content="Find marine science careers by what the work is made of, not the job title.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#17120f);--ink:light-dark(#1f1a17,#f4efe6);--mute:light-dark(#5e5650,#b9b0a6);--card:light-dark(#fff,#231c19);--line:light-dark(#e9e2d6,#3a302b);--gold:#ffc627;--mar:#8c1d40;--marx:light-dark(#8c1d40,#e0577f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+button.solid{background:var(--mar);border-color:var(--mar);color:#fff}
+select{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);width:100%}
+input[type=range]{width:100%;height:44px;accent-color:var(--mar);margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.note{font-size:14px;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.panel h2{font-size:22px;margin-bottom:10px}
+svg.pyr{width:100%;height:auto;display:block;user-select:none;color:var(--ink)}
+svg.pyr text{font-family:Caveat,cursive;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--mar);color:#fff}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0 0;font-size:14px}
+.brand img{height:36px;width:auto}
+.hero{padding:16px 0 18px}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:64ch;margin:10px 0 0;font-size:17px;opacity:.95}
+nav{background:var(--gold)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#1f1a17;text-decoration:none;font-weight:700;padding:12px 16px;border-bottom:4px solid transparent}
+nav a[aria-current=page]{border-color:var(--mar)}
+</style>
+<header>
+<div class="wrap brand">
+<img src="assets/bios-logo.png" alt="BIOS" onerror="this.remove()">
+<img src="assets/asu-logo.png" alt="Arizona State University" onerror="this.remove()">
+<span>Bermuda Institute of Ocean Sciences · Arizona State University</span>
+</div>
+<div class="wrap hero">
+<h1>Don't pick a job title. <span>Pick a shape.</span></h1>
+<p>Every job is a mix of trade-offs in how you spend your day. Set the balance you would enjoy, layer by layer, and see which marine science careers share that shape.</p>
+</div>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#shape">My shape</a><a href="#roles">Explore roles</a><a href="#compare">Compare</a><a href="#about">How it works</a>
+</div></nav>
+</header>
+
+<style>
+.view{padding:24px 0 40px}
+.view[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#main{touch-action:pan-y;cursor:ew-resize}
+.row{margin:6px 0 12px}
+.row .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.row b{font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.best{background:var(--mar);color:#fff;border-radius:16px;padding:20px;margin-bottom:18px}
+.best .k{font-size:15px;opacity:.85}
+.best h2{font-size:clamp(28px,4.5vw,42px);margin:6px 0 4px}
+.best .pc{font-size:22px;font-weight:700;color:var(--gold)}
+.best p{margin:10px 0 14px}
+.best button{border-color:#fff;color:#fff}
+.role{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;border-radius:0;text-align:start;width:100%;font-weight:400;min-height:auto}
+.role .h{font-size:17px;font-weight:700}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);color:inherit;text-decoration:none;font-weight:600}
+.role .m{font-weight:700;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--marx)}
+</style>
+<main>
+<section class="view wrap" id="v-shape">
+<div class="two">
+<div>
+<svg class="pyr" id="main" viewBox="-40 0 720 440" role="img" aria-label="Your role shape pyramid. Use the sliders below to adjust each layer."></svg>
+<p class="note">Drag across any layer, or use the sliders. Gold is the left-hand word, maroon the right.</p>
+<div class="panel">
+<h2>And the money?</h2>
+<div class="row"><div class="lab"><span>Pay I'm aiming for</span><b id="payL"></b></div><input type="range" id="pay" min="0" max="100" step="5" aria-label="Pay I'm aiming for"></div>
+<div class="row"><div class="lab"><span>How much pay matters to me</span><b id="payWL"></b></div><input type="range" id="payW" min="0" max="100" step="5" aria-label="How much pay matters to me"></div>
+</div>
+<div class="panel">
+<h2>Fine-tune the layers</h2>
+<div id="sliders"></div>
+<div class="btns"><button id="copy">Copy my shape</button><button id="reset">Back to 50/50</button></div>
+<p class="note" id="msg" aria-live="polite"></p>
+</div>
+</div>
+<div>
+<div class="best" aria-live="polite">
+<div class="k">Your shape looks most like</div>
+<h2 id="bestN"></h2><div class="pc" id="bestP"></div><p id="bestW"></p>
+<button id="bestOpen">Open this role</button>
+</div>
+<div class="panel"><h2>Your top matches</h2><div id="top"></div>
+<div class="btns"><a class="lnk" href="#roles">See all roles</a></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:start;font-weight:400;display:flex;flex-direction:column;gap:6px;min-height:auto;cursor:pointer}
+.rc .h{font-size:18px;font-weight:700}
+.rc .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.rc .meta b{color:var(--marx)}
+.sort{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.sort select{width:auto}
+</style>
+<section class="view wrap" id="v-roles" hidden>
+<div class="sort"><h2 style="font-size:28px;margin-inline-end:auto">Explore roles</h2><label for="sortSel" class="note">Sort by</label>
+<select id="sortSel"><option value="match">Match to my shape</option><option value="name">Name</option><option value="pay">Pay</option></select></div>
+<div class="grid" id="grid"></div>
+<p class="note">Splits and pay levels are estimates for discussion, set by your instructor, not real job data. Pay runs from $ (stipend level) to $$$$$.</p>
+</section>
+
+<style>
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:12px}
+.pick h3{font-size:18px;margin:10px 0 0;text-align:center}
+.score{text-align:center;margin:8px 0 18px}
+.score b{font-size:52px;color:var(--marx);line-height:1;font-variant-numeric:tabular-nums}
+.gap{margin:12px 0}
+.gap .lab{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.trk{position:relative;height:16px;background:var(--line);border-radius:8px;margin-top:4px}
+.trk i{position:absolute;top:0;bottom:0;background:var(--gold);border-radius:8px}
+.trk em,.trk s{position:absolute;top:-3px;width:8px;height:22px;border-radius:4px;margin-left:-4px}
+.trk em{background:var(--ink)}.trk s{background:var(--marx)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:8px;height:16px;border-radius:4px;background:var(--ink);vertical-align:middle;margin-right:6px}
+.key span+span::before{background:var(--marx)}
+</style>
+<section class="view wrap" id="v-compare" hidden>
+<h2 style="font-size:28px;margin-bottom:14px">Compare side by side</h2>
+<div class="pick">
+<div><label class="note" for="cA">Left</label><select id="cA"></select><svg class="pyr" id="pA" viewBox="-40 0 720 440"></svg><h3 id="nA"></h3></div>
+<div><label class="note" for="cB">Right</label><select id="cB"></select><svg class="pyr" id="pB" viewBox="-40 0 720 440"></svg><h3 id="nB"></h3></div>
+</div>
+<div class="panel">
+<div class="score"><b id="cS"></b><div class="note">similar in shape, bottom layers weighted most</div></div>
+<div class="key"><span id="kA"></span><span id="kB"></span></div>
+<div id="cGaps"></div>
+<p class="note" id="cPay"></p>
+</div>
+</section>
+
+<style>
+.about{max-width:70ch}
+.about h2{font-size:28px;margin:0 0 10px}
+.about h3{font-size:20px;margin:22px 0 6px}
+</style>
+<section class="view wrap" id="v-about" hidden>
+<div class="about">
+<h2>How it works</h2>
+<p>Job titles hide what a job is actually like. Two people called "marine biologist" can spend their days completely differently. Role Shape breaks a job into six trade-offs and asks how you would like each one balanced.</p>
+<h3>The pyramid</h3>
+<p>The tip is about the type of work, research or teaching. The base is about how your body spends the day, sat down or on the move. The base layers count most in the match score, because they shape every single working day.</p>
+<h3>The match score</h3>
+<p>For each role, the tool measures how far its split is from yours on every layer, weights the base layers more heavily, and adds pay in proportion to how much you say it matters. 100% means an identical shape.</p>
+<h3>Use it as a conversation starter</h3>
+<p>The role splits are informed estimates, not data. Real jobs vary a lot between employers. Bring your shape to an advising meeting, talk to people in the roles that come out on top, and ask them where they would put the dividers.</p>
+<p class="note">Created by Dr Stuart Robertson at BIOS. Your answers stay in your own browser and are never sent anywhere.</p>
+</div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;max-width:720px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.dl{padding:20px}
+.dl .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dl h2{font-size:30px}
+.dl dt{font-weight:700;margin-top:12px}
+.dl dd{margin:2px 0 0}
+.dl .mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+@media(max-width:560px){.dl .mp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg"><div class="dl">
+<div class="top"><h2 id="dN"></h2><button id="dX" aria-label="Close">Close</button></div>
+<p class="note" id="dM"></p>
+<div class="mp"><svg class="pyr" id="dP" viewBox="-40 0 720 440" role="img"></svg>
+<dl><dt>What it's like</dt><dd id="dS"></dd><dt>A typical day</dt><dd id="dD"></dd><dt>Getting there</dt><dd id="dR"></dd></dl></div>
+<div class="btns"><button class="solid" id="dC">Compare with my shape</button></div>
+</div></dialog>
+
+<script src="roles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
