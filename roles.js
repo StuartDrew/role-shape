@@ -49,6 +49,42 @@ window.ROLE_SHAPE = {
       routes: "A good undergraduate degree, research experience (REU, internships) and a supervisor who fits."
     },
     {
+      id: "postdoc",
+      name: "Postdoctoral researcher",
+      split: [90, 25, 70, 65, 75, 75],
+      pay: 40,
+      summary: "A fixed-term research post after the PhD, building a publication record on a funded project.",
+      day: "Running analyses, co-supervising a student, a project meeting, then drafting a paper.",
+      routes: "A PhD in a related field; papers, coding and field or lab skills make you competitive."
+    },
+    {
+      id: "research-fellow",
+      name: "Research fellow",
+      split: [90, 25, 85, 75, 75, 75],
+      pay: 50,
+      summary: "Independent research on your own funded idea, with freedom to set your own direction.",
+      day: "Planning your own fieldwork, writing a paper, then a call with international collaborators.",
+      routes: "PhD plus a strong track record; usually won through a competitive fellowship application."
+    },
+    {
+      id: "research-professor",
+      name: "Research professor",
+      split: [90, 25, 70, 45, 65, 75],
+      pay: 70,
+      summary: "Leads a research group with little or no teaching, often funded by grants they win themselves.",
+      day: "A lab meeting, reviewing a student's draft, then writing the next grant proposal.",
+      routes: "PhD, postdoc experience and a record of winning research funding."
+    },
+    {
+      id: "faculty",
+      name: "Member of faculty (tenure-track professor)",
+      split: [60, 25, 60, 50, 55, 70],
+      pay: 75,
+      summary: "Balances running a research group with teaching, grants, mentoring and university committees.",
+      day: "A lecture, a lab meeting, a committee, then grant writing in the evening.",
+      routes: "PhD and usually one or more postdocs; publications, funding and teaching experience."
+    },
+    {
       id: "dive-instructor",
       name: "Dive instructor",
       split: [5, 95, 30, 15, 10, 10],
