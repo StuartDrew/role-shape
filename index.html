@@ -83,7 +83,14 @@ nav a[aria-current=page]{border-color:var(--mar)}
 .bar i{display:block;height:100%;background:var(--marx)}
 </style>
 <main>
+<style>
+.think{display:flex;gap:14px;align-items:flex-start;background:light-dark(#fff4d1,#2b2410);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.think h2{font-size:19px;margin-bottom:4px}
+.think p{margin:0;max-width:80ch}
+.think a{color:var(--marx);font-weight:600}
+</style>
 <section class="view wrap" id="v-shape">
+<div class="think"><div><h2>A thinking tool, not a verdict</h2><p>Role Shape is here to get you thinking, not to tell you what to do. The role splits and pay levels are rough sketches, and real jobs vary a lot between employers and change over a career. Treat your matches as starting points: questions to ask, people to talk to, and a nudge to choose by what you want your days to look like rather than by job title. <a href="#about">More on how to use it</a></p></div></div>
 <div class="two">
 <div>
 <svg class="pyr" id="main" viewBox="-40 0 720 440" role="img" aria-label="Your role shape pyramid. Use the sliders below to adjust each layer."></svg>
@@ -170,8 +177,11 @@ nav a[aria-current=page]{border-color:var(--mar)}
 <p>The tip is about the type of work, research or teaching. The base is about how your body spends the day, sat down or on the move. The base layers count most in the match score, because they shape every single working day.</p>
 <h3>The match score</h3>
 <p>For each role, the tool measures how far its split is from yours on every layer, weights the base layers more heavily, and adds pay in proportion to how much you say it matters. 100% means an identical shape.</p>
-<h3>Use it as a conversation starter</h3>
-<p>The role splits are informed estimates, not data. Real jobs vary a lot between employers. Bring your shape to an advising meeting, talk to people in the roles that come out on top, and ask them where they would put the dividers.</p>
+<h3>A thinking tool, not a verdict</h3>
+<p>None of the numbers here are measurements. The role splits and pay levels are informed sketches, and the same job title can look completely different from one employer, country or career stage to the next. A high match does not mean a role is right for you, and a low one does not rule it out.</p>
+<p>What the tool is good for is changing the question. Instead of asking "which job title do I want?", it asks what you want your working days to be made of, and which trade-offs you care about most. That makes it easier to choose courses, internships, skills and experiences that build towards the kind of work you would actually enjoy.</p>
+<h3>Ways to use your shape</h3>
+<p>Bring it to an advising meeting. Talk to people in the roles that come out on top and ask them where they would put the dividers. Notice where you hesitated or changed your mind, because that is often where the most useful thinking is. Come back and redo it after a field course or internship, and see what moved.</p>
 <p class="note">Created by Dr Stuart Robertson at BIOS. Your answers stay in your own browser and are never sent anywhere.</p>
 </div>
 </section>
@@ -197,6 +207,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 <p class="note" id="dM"></p>
 <div class="mp"><svg class="pyr" id="dP" viewBox="-40 0 720 440" role="img"></svg>
 <dl><dt>What it's like</dt><dd id="dS"></dd><dt>A typical day</dt><dd id="dD"></dd><dt>Getting there</dt><dd id="dR"></dd></dl></div>
+<p class="note">A rough sketch of this role to spark discussion. Real jobs vary, so ask someone who does it.</p>
 <div class="btns"><button class="solid" id="dC">Compare with my shape</button></div>
 </div></dialog>
 
