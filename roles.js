@@ -14,8 +14,12 @@
   "pay" is a rough relative level from 0 (stipend) to 100 (highest in this list).
   To add a role, copy one whole { ... } block, paste it below the last one,
   and give it a new "id" (lowercase letters and hyphens only).
+
+  UPDATED: change this date (year-month-day) whenever you edit the roles.
+  It shows at the bottom of every page.
 */
 window.ROLE_SHAPE = {
+  updated: "2026-12-13",
   layers: [
     { id: "rt", left: "Research",     right: "Teaching" },
     { id: "oi", left: "Outside",      right: "Inside" },

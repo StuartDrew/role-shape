@@ -167,5 +167,8 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
+const up = /^(\d{4})-(\d{2})-(\d{2})$/.exec(CFG.updated || '');
+if (up) $('upd').textContent = 'Roles last updated ' + new Date(+up[1], up[2] - 1, +up[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
 sliders(); drawMain(); results(); route();
 }
