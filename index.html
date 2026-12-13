@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#17120f);--ink:light-dark(#1f1a17,#f4efe6);--mute:light-dark(#5e5650,#b9b0a6);--card:light-dark(#fff,#231c19);--line:light-dark(#e9e2d6,#3a302b);--gold:#ffc627;--mar:#8c1d40;--marx:light-dark(#8c1d40,#e0577f)}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#17120f);--ink:light-dark(#1f1a17,#f4efe6);--mute:light-dark(#5e5650,#b9b0a6);--card:light-dark(#fff,#231c19);--line:light-dark(#e9e2d6,#3a302b);--gold:#ffc627;--mar:#8c1d40;--marx:light-dark(#8c1d40,#e0577f);--bios:#0b4f7c;--sea:#25a9bb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
@@ -39,6 +39,7 @@ header{background:var(--mar);color:#fff}
 .hero h1{font-size:clamp(32px,6vw,52px)}
 .hero h1 span{color:var(--gold)}
 .hero p{max-width:64ch;margin:10px 0 0;font-size:17px;opacity:.95}
+.wave{display:block;width:100%;height:22px;background:var(--mar)}
 nav{background:var(--gold)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;color:#1f1a17;text-decoration:none;font-weight:700;padding:12px 16px;border-bottom:4px solid transparent}
@@ -54,6 +55,7 @@ nav a[aria-current=page]{border-color:var(--mar)}
 <h1>Don't pick a job title. <span>Pick a shape.</span></h1>
 <p>Every job is a mix of trade-offs in how you spend your day. Set the balance you would enjoy, layer by layer, and see which marine science careers share that shape.</p>
 </div>
+<svg class="wave" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C150 0 300 24 450 12 S750 0 900 12 S1100 24 1200 10 V22 H0Z" style="fill:var(--sea)"/><path d="M0 16 C200 6 350 26 600 15 S1000 6 1200 16 V22 H0Z" style="fill:var(--bios)"/></svg>
 <nav aria-label="Sections"><div class="wrap">
 <a href="#shape">My shape</a><a href="#roles">Explore roles</a><a href="#compare">Compare</a><a href="#about">How it works</a>
 </div></nav>
@@ -84,8 +86,8 @@ nav a[aria-current=page]{border-color:var(--mar)}
 </style>
 <main>
 <style>
-.think{display:flex;gap:14px;align-items:flex-start;background:light-dark(#fff4d1,#2b2410);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:22px}
-.think h2{font-size:19px;margin-bottom:4px}
+.think{display:flex;gap:14px;align-items:flex-start;background:light-dark(#e5f5f7,#0e2a31);border-left:6px solid var(--sea);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.think h2{font-size:19px;margin-bottom:4px;color:light-dark(var(--bios),#7fd3de)}
 .think p{margin:0;max-width:80ch}
 .think a{color:var(--marx);font-weight:600}
 </style>
@@ -187,7 +189,7 @@ nav a[aria-current=page]{border-color:var(--mar)}
 </section>
 </main>
 <style>
-footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color:var(--mute)}
+footer{border-top:4px solid var(--sea);padding:16px 0 28px;font-size:14px;color:var(--mute)}
 </style>
 <footer><div class="wrap" id="upd"></div></footer>
 
